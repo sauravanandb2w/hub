@@ -182,11 +182,11 @@
       </div>
     </a>
 
-    <a class="card card--anki" href="anki://open/" title="Opens the Anki app if installed">
+    <a class="card card--anki" id="flash-cards-card" href="#" title="Phone: open Anki app · Laptop: open AnkiWeb">
       <span class="card-icon">🃏</span>
       <div class="card-body">
-        <div class="card-title">Anki</div>
-        <div class="card-desc">Flashcards &amp; spaced repetition — tap to open the app; sync on ankiweb.net · install from apps.ankiweb.net</div>
+        <div class="card-title">Flash cards</div>
+        <div class="card-desc">SRS flashcards — on phone, opens the Anki app; on laptop, opens AnkiWeb in a new tab</div>
         <span class="card-tag">SRS · Flashcards</span>
       </div>
     </a>
@@ -212,5 +212,36 @@
   </div>
 
   <footer>sauravanandb2w · github.io</footer>
+  <script>
+    (function () {
+      var card = document.getElementById('flash-cards-card');
+      if (!card) return;
+      var mobileRe = /iPhone|iPad|iPod|Android/i;
+      var androidRe = /Android/i;
+      var iosStore = 'https://apps.apple.com/app/ankimobile-flashcards/id373493387';
+      var androidIntent = 'intent://#Intent;scheme=anki;package=com.ichi2.anki;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.ichi2.anki;end';
+
+      card.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!mobileRe.test(navigator.userAgent)) {
+          window.open('https://ankiweb.net/', '_blank', 'noopener,noreferrer');
+          return;
+        }
+        if (androidRe.test(navigator.userAgent)) {
+          window.location.href = androidIntent;
+          return;
+        }
+        var left = false;
+        function onHide() { left = true; }
+        document.addEventListener('visibilitychange', onHide, { once: true });
+        window.addEventListener('pagehide', onHide, { once: true });
+        window.location.href = 'anki://';
+        setTimeout(function () {
+          document.removeEventListener('visibilitychange', onHide);
+          if (!left) window.location.href = iosStore;
+        }, 1500);
+      });
+    })();
+  </script>
 </body>
 </html>
