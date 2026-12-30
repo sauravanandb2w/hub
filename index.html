@@ -159,20 +159,10 @@
       <span class="card-icon">🗞️</span>
       <div class="card-body">
         <div class="card-title">Current Affairs</div>
-        <div class="card-desc">Capture, revise &amp; consolidate UPSC daily CA — use the lecture-notes card for Dipin / Satvik HTML notes</div>
+        <div class="card-desc">Capture, revise &amp; consolidate UPSC daily CA — open CA Lecture Notes from the in-app banner (Satvik, Dipin, master index)</div>
         <span class="card-tag">CA · Daily</span>
       </div>
     </a>
-
-    <a class="card card--notes" id="ca27-notes-card" href="https://sauravanandb2w.github.io/ca27-notes/" target="_blank" rel="noopener">
-      <span class="card-icon">📓</span>
-      <div class="card-body">
-        <div class="card-title">CA27 Lecture Notes</div>
-        <div class="card-desc">Master index by year (CA 2027 / 2026, Budget &amp; ES) — Satvik &amp; Dipin notes, cloud + Text / Quiz toolbar (local: <code style="font-size:0.85em">python3 serve.py</code> in CA27)</div>
-        <span class="card-tag">Notes · Overlay</span>
-      </div>
-    </a>
-
     <a class="card card--facts" href="https://sauravanandb2w.github.io/facts-ca/" target="_blank" rel="noopener">
       <span class="card-icon">💡</span>
       <div class="card-body">
@@ -221,24 +211,6 @@
   </div>
 
   <footer>sauravanandb2w · github.io</footer>
-  <script>
-    (function () {
-      var CA27_REMOTE = 'https://sauravanandb2w.github.io/ca27-notes/';
-      var CA27_LOCAL = 'http://127.0.0.1:8000/';
-      function useLocalCa27() {
-        if (location.protocol === 'file:') return true;
-        var p = new URLSearchParams(location.search);
-        if (p.get('ca27') === 'local') return true;
-        try { if (localStorage.getItem('ca27PreferLocal') === '1') return true; } catch (e) {}
-        return false;
-      }
-      function ca27Base() {
-        return useLocalCa27() ? CA27_LOCAL : CA27_REMOTE;
-      }
-      var notesCard = document.getElementById('ca27-notes-card');
-      if (notesCard) notesCard.href = ca27Base();
-    })();
-  </script>
   <script>
     (function () {
       var card = document.getElementById('flash-cards-card');
