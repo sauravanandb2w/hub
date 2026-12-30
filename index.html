@@ -111,6 +111,10 @@
     .card--pyqweb:hover { border-color: rgba(74,222,128,0.4); }
     .card--pyqweb .card-tag { background: rgba(74,222,128,0.12); color: #86efac; }
 
+    .card--anki { border-color: rgba(34,211,238,0.2); }
+    .card--anki:hover { border-color: rgba(34,211,238,0.42); }
+    .card--anki .card-tag { background: rgba(34,211,238,0.12); color: #67e8f9; }
+
     footer { margin-top: 52px; font-size: 0.72rem; color: #1e293b; }
   </style>
 </head>
@@ -174,7 +178,16 @@
       <div class="card-body">
         <div class="card-title">Manthan</div>
         <div class="card-desc">Your UPSC knowledge graph — notes, mistake book with mnemonics, revision due counts, synced on every device</div>
-        <span class="card-tag">Knowledge map · Revision</span>
+        <span class="card-tag">Knowledge map · Mistake book</span>
+      </div>
+    </a>
+
+    <a class="card card--anki" href="anki://open/" title="Opens the Anki app if installed">
+      <span class="card-icon">🃏</span>
+      <div class="card-body">
+        <div class="card-title">Anki</div>
+        <div class="card-desc">Flashcards &amp; spaced repetition — tap to open the app; sync on ankiweb.net · install from apps.ankiweb.net</div>
+        <span class="card-tag">SRS · Flashcards</span>
       </div>
     </a>
 
